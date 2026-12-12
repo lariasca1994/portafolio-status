@@ -140,7 +140,7 @@ PROJECTS = [
         # PWA los cubre qa-evidencia. Colores neutros: el color identifica motores, no la app.
         "slug": "generador-multimotor",
         "revisar_horas": HORAS_DORMIDOS,
-        "name": "Generador multimotor",
+        "name": "Comparador de bases de datos",
         "url": "https://generador-consultas-multimotor.amplify.app",
         "check_url": "https://generador-consultas-multimotor.amplify.app/api/salud",
         "color_light": "#17181c",
