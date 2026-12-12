@@ -134,6 +134,18 @@ PROJECTS = [
         "color_light": "#0284c7",
         "color_dark": "#38bdf8",
     },
+    {
+        # Se enlaza la app y se revisa su ruta de salud a horas fijas: consulta solo el
+        # estado del backend, sin tocar ninguna de las seis bases. Acceso con TOTP y la
+        # PWA los cubre qa-evidencia. Colores neutros: el color identifica motores, no la app.
+        "slug": "generador-multimotor",
+        "revisar_horas": HORAS_DORMIDOS,
+        "name": "Generador multimotor",
+        "url": "https://generador-consultas-multimotor.amplify.app",
+        "check_url": "https://generador-consultas-multimotor.amplify.app/api/salud",
+        "color_light": "#17181c",
+        "color_dark": "#ecece8",
+    },
 ]
 
 PROJECTS_BY_SLUG = {p["slug"]: p for p in PROJECTS}
