@@ -15,7 +15,7 @@ const NOMBRES: Record<string, string> = {
   syspulse: "Monitoreo e incidentes TI",
   exponexo: "Plataforma de ferias y eventos",
   "lottery-ai": "Analítica y pronósticos de sorteos",
-  "generador-multimotor": "Generador de consultas multimotor",
+  "generador-multimotor": "Comparador de bases de datos",
 };
 
 export function nombreVisible(slug: string, nombreApi: string): string {
