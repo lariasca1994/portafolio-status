@@ -20,7 +20,7 @@ Para agregar o quitar un proyecto del dashboard, solo edita esta lista.
 """
 
 # Horas (Bogotá) en que se revisa todo lo que puede dormir: contenedores que escalan a
-# cero (Azure, Cloud Run), Lambdas, backends gratuitos de Render y sus bases (Azure SQL,
+# cero (Azure), funciones de Vercel, Lambdas, backends gratuitos de Render y sus bases (Azure SQL,
 # Neon, OCI). Cuatro revisiones al día dejan dormir cada servicio el resto del tiempo:
 #   Render ≈ 15 min despierto por revisión → ≈ 31 h/mes por servicio (de 750 h gratis)
 #   Azure Container Apps ≈ 6 min por revisión → ≈ 12 h/mes por app
@@ -40,7 +40,7 @@ PROJECTS = [
         "slug": "prpagos",
         "revisar_horas": HORAS_DORMIDOS,
         "name": "PRPagos",
-        "url": "https://prpagos-web-1087929107584.us-east4.run.app",
+        "url": "https://prpagos.vercel.app",
         "color_light": "#c1452c",
         "color_dark": "#e2734f",
     },
@@ -74,7 +74,7 @@ PROJECTS = [
         "slug": "taskflow",
         "revisar_horas": HORAS_DORMIDOS,
         "name": "TaskFlow",
-        "url": "https://taskflow-812302804238.us-east4.run.app",
+        "url": "https://gestor-de-tareas-lfa.vercel.app",
         "color_light": "#0e6b45",
         "color_dark": "#4c9a73",
     },
