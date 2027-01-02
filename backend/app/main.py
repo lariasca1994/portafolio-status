@@ -24,6 +24,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+ENCABEZADOS_SEGURIDAD = {
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+}
+CSP_API = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+
+
+@app.middleware("http")
+async def encabezados_seguridad(request: Request, call_next):
+    """Encabezados de seguridad en todas las respuestas (la documentación interactiva usa su CDN)."""
+    respuesta = await call_next(request)
+    for nombre, valor in ENCABEZADOS_SEGURIDAD.items():
+        respuesta.headers.setdefault(nombre, valor)
+    if not request.url.path.startswith(("/docs", "/redoc")):
+        respuesta.headers.setdefault("Content-Security-Policy", CSP_API)
+    return respuesta
+
+
 app.include_router(status.router)
 
 
